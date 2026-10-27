@@ -431,6 +431,7 @@
     "skipTooLarge": "ফাইল অনেক বড় (১০০MB সীমা)",
     "skipUnsupported": "অসমর্থিত ফাইলের ধরন: {ext}",
     "skipTooDeep": "ফোল্ডার অনেক গভীরে",
+    "skipProjectFile": "সফটওয়্যার প্রজেক্টের ফাইল (README, লাইসেন্স, কোড)",
     "statusConverted": "ইম্পোর্ট হয়েছে",
     "statusSkipped": "বাদ দেওয়া হয়েছে",
     "statusNeedsReview": "পর্যালোচনা দরকার",

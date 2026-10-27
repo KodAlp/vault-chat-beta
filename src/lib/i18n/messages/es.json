@@ -443,6 +443,7 @@
     "skipTooLarge": "Archivo demasiado grande (límite de 100 MB)",
     "skipUnsupported": "Tipo de archivo no admitido: {ext}",
     "skipTooDeep": "Carpeta con un anidamiento demasiado profundo",
+    "skipProjectFile": "Archivo de proyecto de software (README, licencia, código)",
     "statusConverted": "importado",
     "statusSkipped": "omitido",
     "statusNeedsReview": "requiere revisión",

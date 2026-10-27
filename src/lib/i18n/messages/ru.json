@@ -473,6 +473,7 @@
     "skipTooLarge": "Файл слишком большой (лимит 100 МБ)",
     "skipUnsupported": "Неподдерживаемый тип файла: {ext}",
     "skipTooDeep": "Слишком глубокая вложенность папок",
+    "skipProjectFile": "Файл программного проекта (README, лицензия, код)",
     "statusConverted": "импортировано",
     "statusSkipped": "пропущено",
     "statusNeedsReview": "требует проверки",

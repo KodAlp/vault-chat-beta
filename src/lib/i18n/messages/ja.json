@@ -431,6 +431,7 @@
     "skipTooLarge": "ファイルが大きすぎます（上限 100MB）",
     "skipUnsupported": "未対応のファイル形式：{ext}",
     "skipTooDeep": "フォルダの階層が深すぎます",
+    "skipProjectFile": "ソフトウェアプロジェクトのファイル（README、ライセンス、コード）",
     "statusConverted": "インポート済み",
     "statusSkipped": "スキップ",
     "statusNeedsReview": "要確認",

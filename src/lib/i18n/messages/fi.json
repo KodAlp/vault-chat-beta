@@ -441,6 +441,7 @@
 		"skipTooLarge": "Tiedosto liian suuri (100 Mt:n raja)",
 		"skipUnsupported": "Tiedostotyyppiä ei tueta: {ext}",
 		"skipTooDeep": "Kansion sisäkkäisyys liian syvä",
+		"skipProjectFile": "Ohjelmistoprojektin tiedosto (README, lisenssi, koodi)",
 		"statusConverted": "tuotu",
 		"statusSkipped": "ohitettu",
 		"statusNeedsReview": "vaatii tarkistuksen",

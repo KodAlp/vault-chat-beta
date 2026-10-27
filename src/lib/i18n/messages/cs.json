@@ -440,6 +440,7 @@
 		"skipTooLarge": "Soubor je příliš velký (limit 100 MB)",
 		"skipUnsupported": "Nepodporovaný typ souboru: {ext}",
 		"skipTooDeep": "Složka je příliš hluboce vnořená",
+		"skipProjectFile": "Soubor softwarového projektu (README, licence, kód)",
 		"statusConverted": "importováno",
 		"statusSkipped": "přeskočeno",
 		"statusNeedsReview": "ke kontrole",

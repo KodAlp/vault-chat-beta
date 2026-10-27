@@ -488,6 +488,7 @@
     "skipTooLarge": "الملف كبير جدًا (الحد 100MB)",
     "skipUnsupported": "نوع ملف غير مدعوم: {ext}",
     "skipTooDeep": "المجلد متداخل بعمق مفرط",
+    "skipProjectFile": "ملف مشروع برمجي (README، ترخيص، شيفرة)",
     "statusConverted": "تم الاستيراد",
     "statusSkipped": "تم التخطي",
     "statusNeedsReview": "يحتاج مراجعة",

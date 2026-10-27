@@ -467,6 +467,7 @@
 		"skipTooLarge": "Filen är för stor (gräns 100 MB)",
 		"skipUnsupported": "Filtyp som inte stöds: {ext}",
 		"skipTooDeep": "Mappen är för djupt nästlad",
+		"skipProjectFile": "Fil i ett mjukvaruprojekt (README, licens, kod)",
 		"statusConverted": "importerad",
 		"statusSkipped": "överhoppad",
 		"statusNeedsReview": "behöver granskas",

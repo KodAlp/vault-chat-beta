@@ -440,6 +440,7 @@
 		"skipTooLarge": "Filen er for stor (grense på 100 MB)",
 		"skipUnsupported": "Filtypen støttes ikke: {ext}",
 		"skipTooDeep": "Mappen er for dypt nestet",
+		"skipProjectFile": "Programvareprosjektfil (README, lisens, kode)",
 		"statusConverted": "importert",
 		"statusSkipped": "hoppet over",
 		"statusNeedsReview": "trenger gjennomgang",

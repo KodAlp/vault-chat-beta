@@ -441,6 +441,7 @@
 		"skipTooLarge": "File troppo grande (limite 100 MB)",
 		"skipUnsupported": "Tipo di file non supportato: {ext}",
 		"skipTooDeep": "Cartella annidata troppo in profondità",
+		"skipProjectFile": "File di progetto software (README, licenza, codice)",
 		"statusConverted": "importato",
 		"statusSkipped": "saltato",
 		"statusNeedsReview": "da rivedere",

@@ -431,6 +431,7 @@
     "skipTooLarge": "文件过大（上限 100MB）",
     "skipUnsupported": "不支持的文件类型：{ext}",
     "skipTooDeep": "文件夹嵌套过深",
+    "skipProjectFile": "软件项目文件（README、许可证、代码）",
     "statusConverted": "已导入",
     "statusSkipped": "已跳过",
     "statusNeedsReview": "需要检查",

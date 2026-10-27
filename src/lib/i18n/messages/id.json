@@ -431,6 +431,7 @@
     "skipTooLarge": "Berkas terlalu besar (batas 100MB)",
     "skipUnsupported": "Jenis berkas tidak didukung: {ext}",
     "skipTooDeep": "Folder bersarang terlalu dalam",
+    "skipProjectFile": "File proyek perangkat lunak (README, lisensi, kode)",
     "statusConverted": "diimpor",
     "statusSkipped": "dilewati",
     "statusNeedsReview": "perlu ditinjau",

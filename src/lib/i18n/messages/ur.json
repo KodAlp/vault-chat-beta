@@ -431,6 +431,7 @@
     "skipTooLarge": "فائل بہت بڑی ہے (100MB کی حد)",
     "skipUnsupported": "غیر معاون فائل کی قسم: {ext}",
     "skipTooDeep": "فولڈر بہت گہرائی میں ہے",
+    "skipProjectFile": "سافٹ ویئر پروجیکٹ کی فائل (README، لائسنس، کوڈ)",
     "statusConverted": "امپورٹ ہو گئی",
     "statusSkipped": "چھوڑ دی گئی",
     "statusNeedsReview": "جائزہ درکار",

@@ -174,3 +174,23 @@ test('scan registry: ttl, cap, vault binding, bad ids', () => {
 	assert.equal(reg.get(b, 'v1'), undefined);
 	assert.equal(reg.size(), 0);
 });
+
+test('scan marks software project boilerplate, keeps data and non-project READMEs', () => {
+	const base = tmp('scan-proj-');
+	const root = path.join(base, 'Repos');
+	const put = (rel: string) => {
+		const abs = path.join(root, ...rel.split('/'));
+		fs.mkdirSync(path.dirname(abs), { recursive: true });
+		fs.writeFileSync(abs, 'x');
+	};
+	for (const rel of ['proj/package.json', 'proj/README.md', 'proj/src/app.ts', 'proj/data/words.json', 'awesome/README.md', 'awesome/LICENSE', 'awesome/list.pdf']) put(rel);
+	const res = scanFolder(validateScanRoot(root, []));
+	const skipOf = (rel: string) => res.entries.find((e) => e.relPath === rel)?.skip;
+	assert.equal(skipOf('proj/package.json'), 'projectFile');
+	assert.equal(skipOf('proj/README.md'), 'projectFile');
+	assert.equal(skipOf('proj/src/app.ts'), 'projectFile');
+	assert.equal(skipOf('proj/data/words.json'), undefined);
+	assert.equal(skipOf('awesome/README.md'), undefined);
+	assert.equal(skipOf('awesome/LICENSE'), 'unsupported');
+	assert.equal(skipOf('awesome/list.pdf'), undefined);
+});

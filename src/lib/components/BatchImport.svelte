@@ -72,6 +72,7 @@
 		if (reason === 'junk') return t('BatchImport.skipJunk');
 		if (reason === 'tooLarge') return t('BatchImport.skipTooLarge');
 		if (reason === 'tooDeep') return t('BatchImport.skipTooDeep');
+		if (reason === 'projectFile') return t('BatchImport.skipProjectFile');
 		const i = name.lastIndexOf('.');
 		return t('BatchImport.skipUnsupported', { ext: i === -1 ? '?' : name.slice(i).toLowerCase() });
 	}
