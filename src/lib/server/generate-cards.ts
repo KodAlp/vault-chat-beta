@@ -1,5 +1,4 @@
-import { chatWithFallback } from './providers/registry';
-import type { ChatMessage } from './providers/types';
+import { GENERATION_BUDGET_MS, modelCaller, topicalQueryExtractor } from './generate-common';
 import { retrieve } from './retrieve';
 import { getMessages } from './chats-db';
 import { buildCardsJsonSchema } from './cards-schema';
@@ -65,83 +64,8 @@ function cardsOutputBudget(batchSize: number): number {
 const QUERY_EXTRACT_SYSTEM_PROMPT =
 	'Kullanıcının bilgi kartı isteğinden, sadece KONUYU özetleyen kısa bir arama sorgusu çıkar. "kart oluştur", "flashcard üret" gibi talimat kelimelerini ATLA, sadece konuyu yaz. Tek satır, sadece sorgu metni, başka hiçbir şey yazma.';
 
-const QUERY_EXTRACT_BUDGET_MS = 60_000;
-
-/** Same non-determinism fix as generate-quiz.ts's extractTopicalQuery —
- * temperature:0 is load-bearing, not cosmetic (see that file's comment). */
-async function extractTopicalQuery(prompt: string, model: string, provider?: string): Promise<string> {
-	const messages: ChatMessage[] = [
-		{ role: 'system', content: QUERY_EXTRACT_SYSTEM_PROMPT },
-		{ role: 'user', content: prompt }
-	];
-	let text = '';
-	// Bounded like the main call: this only has to produce a one-line search
-	// query, so anything longer than a minute means it is not going to.
-	const signal = AbortSignal.timeout(QUERY_EXTRACT_BUDGET_MS);
-	for await (const event of chatWithFallback(
-		'flashcards',
-		{ model, messages, think: false, temperature: 0 },
-		signal,
-		provider
-	)) {
-		if (event.type === 'text') text += event.text;
-	}
-	return text.trim() || prompt;
-}
-
-const HEARTBEAT_INTERVAL_MS = 10_000;
-
-/**
- * Hard ceiling on ONE generation, shared across the first attempt and every
- * retry — not a per-call limit, so the retries cannot multiply it. Same
- * value and reasoning as generate-mindmap.ts's GENERATION_BUDGET_MS: every
- * generator used to build `new AbortController().signal` and never abort
- * it, and a real run was observed spending 28 minutes inside a single call
- * and holding Ollama hostage the whole time — no other generation, and no
- * chat, could run. 12 minutes is deliberately generous (healthy runs on
- * this hardware land between 90s and ~10 minutes); the point is that the
- * run ends, not that it ends quickly.
- */
-const GENERATION_BUDGET_MS = 12 * 60_000;
-
-/** Ollama's own firstTokenMs budget covers a cold model load + a large
- * JSON-schema-constrained decode (up to 300s, see providers.json) — long
- * enough that a silent "generating" spinner reads as hung even when the
- * request is healthy. `onTick` fires on a fixed wall-clock interval
- * (independent of whether any bytes have actually arrived yet) so the
- * caller can surface a live "still working" signal — mirrors
- * generate-mindmap.ts's callModel() exactly. */
-async function callModel(
-	model: string,
-	systemPrompt: string,
-	userPrompt: string,
-	format: object,
-	provider: string | undefined,
-	signal: AbortSignal,
-	onTick?: (elapsedMs: number) => void,
-	maxOutputTokens?: number
-): Promise<string> {
-	const messages: ChatMessage[] = [
-		{ role: 'system', content: systemPrompt },
-		{ role: 'user', content: userPrompt }
-	];
-	let text = '';
-	const startedAt = Date.now();
-	const timer = onTick ? setInterval(() => onTick(Date.now() - startedAt), HEARTBEAT_INTERVAL_MS) : undefined;
-	try {
-		for await (const event of chatWithFallback(
-			'flashcards',
-			{ model, messages, think: false, format, temperature: 0.3, maxOutputTokens },
-			signal,
-			provider
-		)) {
-			if (event.type === 'text') text += event.text;
-		}
-	} finally {
-		if (timer) clearInterval(timer);
-	}
-	return text;
-}
+const extractTopicalQuery = topicalQueryExtractor('flashcards', QUERY_EXTRACT_SYSTEM_PROMPT);
+const callModel = modelCaller('flashcards');
 
 /** Exported for /api/skills/preview — lets the settings page show exactly
  * how a scope's system prompt is assembled without a real generation call. */
