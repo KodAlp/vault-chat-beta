@@ -160,7 +160,9 @@ jobs:
   release:
     name: release
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    # always(): a build that never got a runner (macOS arm64 capacity) or failed must not block the
+    # release of the installers that did build; the step below still fails if none were produced.
+    if: always() && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
