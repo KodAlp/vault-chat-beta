@@ -457,6 +457,7 @@
 		"skipTooLarge": "Dosya çok büyük (100MB sınırı)",
 		"skipUnsupported": "Desteklenmeyen dosya türü: {ext}",
 		"skipTooDeep": "Klasör çok derin",
+		"skipProjectFile": "Yazılım projesi dosyası (README, lisans, kod)",
 		"statusConverted": "içe aktarıldı",
 		"statusSkipped": "atlandı",
 		"statusNeedsReview": "gözden geçirilmeli",

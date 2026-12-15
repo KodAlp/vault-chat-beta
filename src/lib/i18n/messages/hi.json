@@ -431,6 +431,7 @@
     "skipTooLarge": "फ़ाइल बहुत बड़ी है (100MB सीमा)",
     "skipUnsupported": "असमर्थित फ़ाइल प्रकार: {ext}",
     "skipTooDeep": "फ़ोल्डर बहुत गहराई में है",
+    "skipProjectFile": "सॉफ़्टवेयर प्रोजेक्ट की फ़ाइल (README, लाइसेंस, कोड)",
     "statusConverted": "इम्पोर्ट हुआ",
     "statusSkipped": "छोड़ा गया",
     "statusNeedsReview": "समीक्षा चाहिए",

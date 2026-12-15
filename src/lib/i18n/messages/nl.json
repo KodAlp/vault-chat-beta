@@ -437,6 +437,7 @@
 		"skipTooLarge": "Bestand te groot (limiet 100 MB)",
 		"skipUnsupported": "Bestandstype niet ondersteund: {ext}",
 		"skipTooDeep": "Map te diep genest",
+		"skipProjectFile": "Bestand van een softwareproject (README, licentie, code)",
 		"statusConverted": "geïmporteerd",
 		"statusSkipped": "overgeslagen",
 		"statusNeedsReview": "nakijken nodig",

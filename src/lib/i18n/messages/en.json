@@ -457,6 +457,7 @@
 		"skipTooLarge": "File too large (100MB limit)",
 		"skipUnsupported": "Unsupported file type: {ext}",
 		"skipTooDeep": "Folder nested too deeply",
+		"skipProjectFile": "Software project file (README, license, code)",
 		"statusConverted": "imported",
 		"statusSkipped": "skipped",
 		"statusNeedsReview": "needs review",

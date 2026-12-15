@@ -1,4 +1,4 @@
-import { MAX_SCAN_DEPTH, MAX_SCAN_ENTRIES, isJunkName, skipReasonFor, type SkipReason } from './import-filter';
+import { MAX_SCAN_DEPTH, MAX_SCAN_ENTRIES, isJunkName, projectFileSkips, skipReasonFor, type SkipReason } from './import-filter';
 
 /**
  * What the user handed the "Add files" dialog, independent of HOW they handed it
@@ -123,12 +123,14 @@ export function seedsFromSelection<F extends { name: string; size: number }>(sel
 			};
 		});
 	}
+	// Repository boilerplate is judged over the whole folder pick; loose files the user chose are never touched.
+	const boilerplate = sel.fromFolder ? projectFileSkips(sel.items.map((i) => i.inner)) : new Set<string>();
 	return sel.items.map(({ file, relDir, inner }) => ({
 		name: file.name,
 		size: file.size,
 		relDir,
 		file,
-		skip: skipReasonFor(inner, file.size)
+		skip: skipReasonFor(inner, file.size) ?? (boilerplate.has(inner) ? 'projectFile' : null)
 	}));
 }
 

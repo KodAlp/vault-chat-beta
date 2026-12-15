@@ -431,6 +431,7 @@
 		"skipTooLarge": "파일이 너무 큼 (100MB 제한)",
 		"skipUnsupported": "지원하지 않는 파일 형식: {ext}",
 		"skipTooDeep": "폴더가 너무 깊게 중첩됨",
+		"skipProjectFile": "소프트웨어 프로젝트 파일(README, 라이선스, 코드)",
 		"statusConverted": "가져옴",
 		"statusSkipped": "건너뜀",
 		"statusNeedsReview": "검토 필요",

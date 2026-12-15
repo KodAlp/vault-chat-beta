@@ -3,6 +3,7 @@ import path from 'node:path';
 import { AppError } from './app-error';
 import {
 	skipReasonFor,
+	projectFileSkips,
 	isJunkName,
 	extOf,
 	MAX_SCAN_DEPTH,
@@ -134,6 +135,11 @@ export function scanFolder(rootReal: string, protectedDirs: string[] = []): Scan
 			}
 		}
 	}
+
+	// Repository boilerplate (README, license, config, code in a software project): a preview pre-filter only,
+	// resolveScannedFile deliberately does not re-apply it.
+	const boilerplate = projectFileSkips(entries.map((e) => e.relPath));
+	for (const e of entries) if (!e.skip && boilerplate.has(e.relPath)) e.skip = 'projectFile';
 
 	entries.sort((a, b) => (a.relPath < b.relPath ? -1 : a.relPath > b.relPath ? 1 : 0));
 	return { root: rootReal, folderName: path.basename(rootReal), entries };

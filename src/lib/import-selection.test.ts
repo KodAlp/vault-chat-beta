@@ -145,3 +145,13 @@ test('readDroppedRoots takes every entry before awaiting and falls back to getAs
 	assert.deepEqual(order, ['take:Dir', 'take:loose.pdf']);
 	assert.deepEqual(roots.map((r) => r.kind), ['dir', 'file']);
 });
+
+test('seedsFromSelection: project files are skipped for a folder pick, loose picks are untouched', () => {
+	const names = ['package.json', 'README.md', 'src/app.ts', 'data/words.json'];
+	const folder = selectionFromFileList(names.map((n) => f(n.split('/').pop() as string, 1, 'Repo/' + n)), true);
+	const skips = Object.fromEntries(seedsFromSelection(folder).map((s, i) => [names[i], s.skip]));
+	assert.deepEqual(skips, { 'package.json': 'projectFile', 'README.md': 'projectFile', 'src/app.ts': 'projectFile', 'data/words.json': null });
+
+	const loose = selectionFromFileList([f('package.json'), f('README.md'), f('app.ts')], false);
+	assert.deepEqual(seedsFromSelection(loose).map((s) => s.skip), [null, null, null]);
+});
