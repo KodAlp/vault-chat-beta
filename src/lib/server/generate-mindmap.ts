@@ -1,5 +1,4 @@
-import { chatWithFallback } from './providers/registry';
-import type { ChatMessage } from './providers/types';
+import { GENERATION_BUDGET_MS, modelCaller, topicalQueryExtractor } from './generate-common';
 import { retrieve } from './retrieve';
 import { getMessages } from './chats-db';
 import { buildMindMapTreeJsonSchema } from './mindmap-schema';
@@ -31,87 +30,11 @@ export interface GenerateMindMapInput {
 
 export type ProgressStage = 'retrieving' | 'generating' | 'validating' | 'retrying';
 
-const QUERY_EXTRACT_BUDGET_MS = 60_000;
-
 const QUERY_EXTRACT_SYSTEM_PROMPT =
 	'Kullanıcının zihin haritası isteğinden, sadece KONUYU özetleyen kısa bir arama sorgusu çıkar. "zihin haritası çıkar", "haritala" gibi talimat kelimelerini ATLA, sadece konuyu yaz. Tek satır, sadece sorgu metni, başka hiçbir şey yazma.';
 
-async function extractTopicalQuery(prompt: string, model: string, provider?: string): Promise<string> {
-	const messages: ChatMessage[] = [
-		{ role: 'system', content: QUERY_EXTRACT_SYSTEM_PROMPT },
-		{ role: 'user', content: prompt }
-	];
-	let text = '';
-	// Bounded like the main call: this only has to produce a one-line search
-	// query, so anything longer than a minute means it is not going to.
-	const signal = AbortSignal.timeout(QUERY_EXTRACT_BUDGET_MS);
-	for await (const event of chatWithFallback(
-		'mindmap',
-		{ model, messages, think: false, temperature: 0 },
-		signal,
-		provider
-	)) {
-		if (event.type === 'text') text += event.text;
-	}
-	return text.trim() || prompt;
-}
-
-const HEARTBEAT_INTERVAL_MS = 10_000;
-
-/**
- * Hard ceiling on ONE generation, shared across the first attempt and every
- * retry — not a per-call limit, so the retries cannot multiply it.
- *
- * Every generator used to build `new AbortController().signal` and never
- * abort it, which meant nothing could stop a run. Ollama's own timeouts do
- * not help here: idleMs only fires when tokens STOP arriving, and a model
- * that degenerates into repetition keeps emitting them. A real run was
- * observed spending 28 minutes inside a single call and holding Ollama
- * hostage the whole time — no other generation, and no chat, could run.
- *
- * 12 minutes is deliberately generous: healthy runs on this hardware land
- * between 90s and ~10 minutes (qwen3:8b with 27 of 37 layers on the GPU).
- * The point is that the run ends, not that it ends quickly.
- */
-const GENERATION_BUDGET_MS = 12 * 60_000;
-
-/** Ollama's own firstTokenMs budget now covers a cold model load + a large
- * JSON-schema-constrained decode (up to 300s, see providers.json) — long
- * enough that a silent "generating" spinner reads as hung even when the
- * request is healthy. `onTick` fires on a fixed wall-clock interval
- * (independent of whether any bytes have actually arrived yet) so the
- * caller can surface a live "still working" signal regardless of how much
- * of that time is model-load vs. decode. */
-async function callModel(
-	model: string,
-	systemPrompt: string,
-	userPrompt: string,
-	format: object,
-	provider: string | undefined,
-	signal: AbortSignal,
-	onTick?: (elapsedMs: number) => void
-): Promise<string> {
-	const messages: ChatMessage[] = [
-		{ role: 'system', content: systemPrompt },
-		{ role: 'user', content: userPrompt }
-	];
-	let text = '';
-	const startedAt = Date.now();
-	const timer = onTick ? setInterval(() => onTick(Date.now() - startedAt), HEARTBEAT_INTERVAL_MS) : undefined;
-	try {
-		for await (const event of chatWithFallback(
-			'mindmap',
-			{ model, messages, think: false, format, temperature: 0.3 },
-			signal,
-			provider
-		)) {
-			if (event.type === 'text') text += event.text;
-		}
-	} finally {
-		if (timer) clearInterval(timer);
-	}
-	return text;
-}
+const extractTopicalQuery = topicalQueryExtractor('mindmap', QUERY_EXTRACT_SYSTEM_PROMPT);
+const callModel = modelCaller('mindmap');
 
 export function buildSystemPrompt(
 	contextBlock: string,

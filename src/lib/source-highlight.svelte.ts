@@ -4,8 +4,7 @@
  * inside the chat transcript, and SourceTreeNode.svelte, rendered in the
  * left panel) that share no parent close enough to pass this as a prop
  * without threading it through several unrelated layers. Same reasoning as
- * quiz-generation.svelte.ts's `quizGeneration` store — see that file's doc
- * comment.
+ * generation-store.svelte.ts's stores — see that file's doc comment.
  *
  * Boxed in a const object on purpose: Svelte 5 forbids exporting a `let`
  * $state binding that gets reassigned (compiler error state_invalid_export)
